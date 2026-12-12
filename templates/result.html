@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Scan Results</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>📊 Port Scan Results</h1>
+
+        <p class="subtitle">
+            Scan completed successfully
+        </p>
+
+        <div class="message">
+            <p><strong>IP Address:</strong> {{ ip }}</p>
+            {% if start_port and end_port %}
+                <p><strong>Port Range:</strong> {{ start_port }} – {{ end_port }}</p>
+            {% endif %}
+            <p><strong>Open Ports Found:</strong> {{ results|length }}</p>
+        </div>
+
+        {% if results %}
+
+            <h2 style="margin-top: 25px; color: #38bdf8;">
+                Open Ports
+            </h2>
+
+            <table>
+                <tr>
+                    <th>Port Number</th>
+                    <th>Service</th>
+                    <th>Status</th>
+                </tr>
+
+                {% for item in results %}
+                <tr>
+                    <td>{{ item.port }}</td>
+                    <td>{{ item.service if item.service else "Unknown / Custom" }}</td>
+                    <td class="status">{{ item.status }}</td>
+                </tr>
+                {% endfor %}
+
+            </table>
+
+        {% else %}
+
+            <div class="message">
+                No open ports found in this range.
+            </div>
+
+        {% endif %}
+
+        <a href="/">← Scan Again</a>
+
+    </div>
+
+</body>
+</html>
